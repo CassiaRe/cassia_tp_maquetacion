@@ -1,0 +1,176 @@
+@charset "utf-8"; /* codificación del archivo */
+
+/* SERVICIOS */
+.projects-frame {
+  overflow: hidden; /* contiene el slider dentro del área útil */
+}
+
+/* VIEWPORT */
+.projects-viewport {
+  width: 100%; /* ocupa todo el ancho del frame */
+  height: 100%; /* ocupa todo el alto disponible */
+  flex: 1; /* fuerza ocupación real dentro del frame */
+  display: flex; /* organiza controles y slider */
+  flex-direction: column; /* apila controles arriba y cards abajo */
+  gap: 1rem; /* separa controles del slider */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* evita desborde vertical */
+}
+
+/* CONTROLES */
+.projects-controls {
+  display: flex; /* ubica controles en línea */
+  justify-content: flex-end; /* lleva botones a la derecha */
+  flex-shrink: 0; /* evita que se aplasten */
+}
+
+.projects-nav {
+  display: flex; /* pone botones en fila */
+  gap: 0.5rem; /* separa botones */
+}
+
+.projects-btn {
+  width: 38px; /* tamaño cómodo */
+  height: 38px; /* tamaño cómodo */
+  border: 1px solid var(--color-line); /* borde del sistema */
+  border-radius: 2px; /* mismo criterio del botón hero */
+  background: var(--color-text-soft); /* gris del sistema */
+  color: #ffffff; /* contraste */
+  display: inline-flex; /* centra símbolo */
+  align-items: center; /* centra vertical */
+  justify-content: center; /* centra horizontal */
+  font-size: 1.35rem; /* tamaño flecha */
+  line-height: 1; /* evita desajuste */
+  cursor: pointer; /* interacción */
+  transition: background-color 0.25s ease, border-color 0.25s ease; /* suaviza hover */
+}
+
+.projects-btn:hover {
+  background: var(--color-accent); /* hover naranja */
+  border-color: var(--color-accent); /* borde naranja */
+}
+
+/* SLIDER */
+.projects-slider {
+  flex: 1; /* ocupa el resto del viewport */
+  display: flex; /* arma fila horizontal */
+  gap: 1.5rem; /* separación entre cards */
+  overflow-x: auto; /* permite scroll horizontal */
+  overflow-y: hidden; /* evita scroll vertical */
+  scroll-behavior: smooth; /* suaviza movimiento */
+  scroll-snap-type: x mandatory; /* alinea cada card */
+  padding-bottom: 0.25rem; /* evita corte visual inferior */
+  min-width: 0; /* permite encogerse */
+  min-height: 0; /* permite encogerse */
+  scrollbar-width: none; /* oculta scrollbar en Firefox */
+}
+
+.projects-slider::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en Chrome */
+}
+
+/* CARD */
+.projects-card {
+  flex: 0 0 calc((100% - 3rem) / 3); /* muestra 3 cards en desktop */
+  height: 100%; /* ocupa el alto disponible */
+  display: flex; /* arma imagen y texto */
+  flex-direction: column; /* apila imagen arriba y contenido abajo */
+  background: var(--color-bg); /* fondo limpio */
+  border: 1px solid var(--color-line); /* borde del sistema */
+  scroll-snap-align: start; /* alinea al avanzar */
+  overflow: hidden; /* recorta imagen y contenido */
+  min-width: 0; /* evita desborde interno */
+  min-height: 0; /* evita desborde vertical */
+}
+
+/* IMAGEN CARD */
+.projects-card-image {
+  height: 68%; /* limita la imagen dentro de la card */
+  min-height: 0; /* permite ajustar dentro del alto */
+  overflow: hidden; /* recorta imagen */
+  flex-shrink: 0; /* evita deformación por el texto */
+}
+
+.projects-card-image img {
+  width: 100%; /* ocupa ancho completo */
+  height: 100%; /* ocupa alto completo */
+  object-fit: cover; /* cubre sin deformar */
+  transition: transform 0.35s ease; /* suaviza efecto */
+}
+
+.projects-card:hover .projects-card-image img {
+  transform: scale(1.03); /* leve acercamiento */
+}
+
+/* CONTENIDO CARD */
+.projects-card-content {
+  flex: 1; /* ocupa espacio restante */
+  padding: 1.05rem 1rem; /* aire interno */
+  display: flex; /* controla texto */
+  flex-direction: column; /* apila título y párrafo */
+  justify-content: flex-start; /* alinea arriba */
+  min-height: 0; /* evita empuje interno */
+}
+
+.projects-card-content h3 {
+  margin: 0; /* elimina margen nativo */
+  font-family: var(--font-title); /* respeta títulos del sistema */
+  font-size: 1.45rem; /* tamaño de categoría */
+  line-height: 1.15; /* compacta título */
+  color: var(--color-text); /* color principal */
+}
+
+.projects-card-content p {
+  margin-top: 0.55rem; /* separa del título */
+  font-family: var(--font-body); /* respeta cuerpo del sistema */
+  font-size: 0.9rem; /* tamaño compacto */
+  line-height: 1.45; /* mejora lectura */
+  color: var(--color-text-soft); /* gris secundario */
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .projects-viewport {
+    gap: 0.9rem; /* separa controles y slider */
+  }
+
+  .projects-controls {
+     justify-content: flex-end; /* botones a la derecha */
+  }
+
+  .projects-nav {
+    gap: 0.6rem; /* separa botones */
+  }
+
+  .projects-btn {
+    width: 24px; /* botón más compacto */
+    height: 24px; /* botón más compacto */
+    font-size: 1.6rem; /* ajusta flecha */
+  }
+
+  .projects-slider {
+    gap: 1rem; /* separación entre cards */
+    scroll-padding-left: 0; /* alinea card al inicio */
+  }
+
+  .projects-card {
+    flex: 0 0 100%; /* cada card ocupa la pantalla útil */
+    max-width: 100%; /* evita que sobresalga */
+  }
+
+  .projects-card-image {
+    height: 68%; /* mantiene proporción visual */
+  }
+
+  .projects-card-content {
+    padding: 1rem; /* aire interno */
+  }
+
+  .projects-card-content h3 {
+    font-size: 1.35rem; /* título mobile */
+  }
+
+  .projects-card-content p {
+    font-size: 0.95rem; /* texto mobile */
+  }
+}

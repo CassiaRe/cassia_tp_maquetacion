@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8"> <!-- codificación -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- responsive -->
+
+  <title>Isasi Muebles - Carpintería a Medida</title> <!-- título del sitio -->
+
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="https://www.isasimuebles.com/favi.png"> <!-- favicon -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- conexión previa Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- conexión previa Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet"> <!-- tipografías -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"> <!-- íconos -->
+
+  <link rel="stylesheet" href="css/style.css"> <!-- css principal -->
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-shell">
+
+      <a href="#home" class="site-brand" aria-label="Ir al inicio"> <!-- marca -->
+        <img src="img/isologo.png" alt="Isasi Muebles" class="brand-logo brand-logo-desktop"> <!-- logo desktop -->
+        <img src="img/iso.png" alt="Isasi Muebles" class="brand-logo brand-logo-mobile"> <!-- isotipo mobile -->
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal"> <!-- navegación -->
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#proyectos" class="nav-link">Servicios</a></li>
+          <li><a href="#taller" class="nav-link">Taller</a></li>
+          <li><a href="#galeria" class="nav-link">Galería</a></li>
+          <li><a href="#ubicacion" class="nav-link">Ubicación</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="siteNav"> <!-- botón menú -->
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- HERO -->
+    <section class="section hero-section" id="home">
+      <div class="section-shell hero-shell">
+
+        <div class="section-body hero-body">
+          <div class="section-frame hero-frame">
+
+            <div class="hero-content">
+              <h1 class="hero-title">De los planos <br>a la realidad</h1>
+              <p class="hero-text">Más de 40 años creando muebles a medida que transforman espacios.</p>
+              <a href="#proyectos" class="btn-primary">Explorar Colecciones</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section projects-section">
+      <div class="section-shell projects-shell">
+
+        <div class="section-head">
+          <span class="section-kicker">Servicios</span>
+          <h2 class="section-title">Categorías</h2>
+          <p class="section-text">Proyectos pensados para cada espacio.</p>
+        </div>
+
+        <div class="section-body projects-body">
+          <div class="section-frame projects-frame">
+
+            <div class="projects-viewport" id="projectsViewport">
+
+              <div class="projects-controls">
+                <div class="projects-nav">
+                  <button type="button" class="projects-btn" id="prevBtn" aria-label="Anterior">‹</button>
+                  <button type="button" class="projects-btn" id="nextBtn" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+
+              <div class="projects-slider" id="projectsSlider">
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-1.png" alt="Cocinas">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Cocinas</h3>
+                    <p>Proyectos funcionales pensados para el uso diario.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-2.jpg" alt="Placards">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Placards</h3>
+                    <p>Máximo aprovechamiento del espacio con soluciones a medida.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-3.png" alt="Livings">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Livings</h3>
+                    <p>Espacios para disfrutar, compartir y organizar mejor.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-4.avif" alt="Baños">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Baños</h3>
+                    <p>Soluciones prácticas para optimizar ambientes de uso diario.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-5.jpg" alt="Locales">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Locales</h3>
+                    <p>Mobiliario comercial pensado para potenciar marca y experiencia.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-6.jpg" alt="Oficinas">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>oficinas</h3>
+                    <p>Mobiliario corporativo a medida que optimiza el entorno laboral.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-7.jpg" alt="Escritorios">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Escritorios</h3>
+                    <p>Superficies de trabajo pensadas para uso cómodo, orden y durabilidad.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-8.jpg" alt="Divisorios">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Divisorios</h3>
+                    <p>Recursos funcionales para separar ambientes sin perder continuidad visual.</p>
+                  </div>
+                </article>
+
+                <article class="projects-card">
+                  <div class="projects-card-image">
+                    <img src="img/card-9.jpg" alt="Escalera">
+                  </div>
+                  <div class="projects-card-content">
+                    <h3>Escaleras</h3>
+                    <p>Soluciones a medida que integran circulación, estructura y diseño.</p>
+                  </div>
+                </article>
+
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TALLER -->
+    <section id="taller" class="section taller-section">
+      <div class="section-shell taller-shell">
+
+        <div class="section-body taller-body">
+          <div class="section-frame taller-frame">
+
+            <div class="taller-layout">
+
+              <div class="taller-visual">
+                <div class="taller-image">
+                  <img src="img/estudio1.png" alt="El Taller">
+                </div>
+
+                <div class="taller-badge">
+                  <span class="taller-badge-number">40+</span>
+                  <span class="taller-badge-text">Años de tradición</span>
+                </div>
+              </div>
+
+              <div class="taller-content">
+                <span class="section-kicker">Sobre nosotros</span>
+                <h2 class="section-title">El Taller</h2>
+
+                <p class="taller-quote">“Nacimos de la pasión por la materia prima y el respeto por el diseño atemporal.”</p>
+
+                <p class="taller-text">
+                  En Isasi Muebles, no fabricamos objetos; creamos legados espaciales. Cada pieza es el resultado de un diálogo íntimo entre la visión del cliente y la maestría técnica de nuestros artesanos.
+                </p>
+
+                <a href="#procesos" class="btn-inline">
+                  Ver más
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- METODOLOGÍA -->
+    <section class="section metodologia-section" id="procesos">
+      <div class="section-shell metodologia-shell">
+
+        <div class="section-head">
+          <span class="section-kicker">Metodología</span>
+          <h2 class="section-title">Nuestro Proceso</h2>
+          <p class="section-text">
+            Cada proyecto se desarrolla de forma clara, ordenada y personalizada,
+            cuidando cada etapa del proceso.
+          </p>
+        </div>
+
+        <div class="section-body metodologia-body">
+          <div class="section-frame metodologia-frame">
+
+            <div class="metodologia-grid">
+
+              <article class="metodologia-card">
+                <div class="metodologia-icon">
+                  <span class="material-symbols-outlined">chat_bubble</span>
+                </div>
+                <h3 class="metodologia-title">Consulta inicial</h3>
+                <p class="metodologia-text">
+                  Escuchamos tus necesidades, relevamos el espacio y definimos el punto de partida del proyecto.
+                </p>
+              </article>
+
+              <article class="metodologia-card">
+                <div class="metodologia-icon">
+                  <span class="material-symbols-outlined">architecture</span>
+                </div>
+                <h3 class="metodologia-title">Diseño personalizado</h3>
+                <p class="metodologia-text">
+                  Desarrollamos una propuesta adaptada al ambiente, al uso y a las características de cada pedido.
+                </p>
+              </article>
+
+              <article class="metodologia-card">
+                <div class="metodologia-icon">
+                  <span class="material-symbols-outlined">handyman</span>
+                </div>
+                <h3 class="metodologia-title">Producción</h3>
+                <p class="metodologia-text">
+                  Fabricamos cada pieza en el taller con atención al detalle, funcionalidad y terminación.
+                </p>
+              </article>
+
+              <article class="metodologia-card">
+                <div class="metodologia-icon">
+                  <span class="material-symbols-outlined">home_repair_service</span>
+                </div>
+                <h3 class="metodologia-title">Instalación</h3>
+                <p class="metodologia-text">
+                  Realizamos la colocación final asegurando ajuste, funcionamiento y terminación en el espacio.
+                </p>
+              </article>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="section galeria-section">
+      <div class="section-shell galeria-shell">
+
+        <div class="section-head">
+          <span class="section-kicker">Inspiración</span>
+          <h2 class="section-title">Proyectos realizados</h2>
+          <p class="section-text">Selección de imágenes reales de obras realizadas por Isasi Muebles.</p>
+        </div>
+
+        <div class="section-body galeria-body">
+          <div class="section-frame galeria-frame">
+
+            <div class="galeria-viewport" id="galleryViewport">
+              <div class="galeria-grid">
+
+                <article class="galeria-card"><img src="img/gal1.jpg" alt="Proyecto realizado 1"></article>
+                <article class="galeria-card"><img src="img/gal2.jpg" alt="Proyecto realizado 2"></article>
+                <article class="galeria-card"><img src="img/gal3.jpg" alt="Proyecto realizado 3"></article>
+
+                <article class="galeria-card"><img src="img/gal4.jpg" alt="Proyecto realizado 4"></article>
+                <article class="galeria-card"><img src="img/gal5.jpg" alt="Proyecto realizado 5"></article>
+                <article class="galeria-card"><img src="img/gal6.jpg" alt="Proyecto realizado 6"></article>
+
+                <article class="galeria-card"><img src="img/gal7.jpg" alt="Proyecto realizado 7"></article>
+                <article class="galeria-card"><img src="img/gal8.jpg" alt="Proyecto realizado 8"></article>
+                <article class="galeria-card"><img src="img/gal9.jpg" alt="Proyecto realizado 9"></article>
+
+                <article class="galeria-card"><img src="img/gal10.jpg" alt="Proyecto realizado 10"></article>
+                <article class="galeria-card"><img src="img/gal11.jpg" alt="Proyecto realizado 11"></article>
+                <article class="galeria-card"><img src="img/gal12.jpg" alt="Proyecto realizado 12"></article>
+
+                <article class="galeria-card"><img src="img/gal13.jpg" alt="Proyecto realizado 13"></article>
+                <article class="galeria-card"><img src="img/gal14.jpg" alt="Proyecto realizado 14"></article>
+                <article class="galeria-card"><img src="img/gal15.jpg" alt="Proyecto realizado 15"></article>
+
+                <article class="galeria-card"><img src="img/gal16.jpg" alt="Proyecto realizado 16"></article>
+                <article class="galeria-card"><img src="img/gal17.jpg" alt="Proyecto realizado 17"></article>
+                <article class="galeria-card"><img src="img/gal18.jpeg" alt="Proyecto realizado 18"></article>
+
+                <article class="galeria-card"><img src="img/gal19.jpg" alt="Proyecto realizado 19"></article>
+                <article class="galeria-card"><img src="img/gal20.jpg" alt="Proyecto realizado 20"></article>
+                <article class="galeria-card"><img src="img/gal21.jpg" alt="Proyecto realizado 21"></article>
+
+              </div>
+            </div>
+
+            <div class="galeria-controls">
+              <button type="button" class="galeria-btn" id="galleryDownBtn" aria-label="Bajar galería">
+                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+              </button>
+
+              <button type="button" class="galeria-btn" id="galleryUpBtn" aria-label="Subir galería">
+                <span class="material-symbols-outlined">keyboard_arrow_up</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="section ubicacion-section">
+      <div class="section-shell ubicacion-shell">
+
+        <div class="section-body ubicacion-body">
+          <div class="section-frame ubicacion-frame">
+
+            <div class="ubicacion-layout">
+
+              <div class="ubicacion-info">
+                <div>
+                  <span class="section-kicker">Visitános</span>
+                  <h2 class="section-title">Showroom</h2>
+                </div>
+
+                <div class="ubicacion-data">
+
+                  <div class="ubicacion-item">
+                    <span class="material-symbols-outlined ubicacion-icon">location_on</span>
+                    <p>San Blas 3644, Villa del Parque, CABA</p>
+                  </div>
+
+                  <div class="ubicacion-item">
+                    <span class="material-symbols-outlined ubicacion-icon">schedule</span>
+                    <p>Lun - Vie: 09:00 - 19:00</p>
+                  </div>
+
+                  <div class="ubicacion-item">
+                    <span class="material-symbols-outlined ubicacion-icon">call</span>
+                    <p>+54 11 59111777</p>
+                  </div>
+
+                  <div class="ubicacion-item">
+                    <span class="material-symbols-outlined ubicacion-icon">mail</span>
+                    <p>isasimuebles@gmail.com</p>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- MAPA -->
+              <div class="ubicacion-map">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.50422671201!2d-58.49294878815028!3d-34.61669607283679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcc9dc8c35f55d%3A0x7a028b2ac660159e!2sSan%20Blas%203644%2C%20C1407%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses-419!2sar!4v1774481395944!5m2!1ses-419!2sar"
+                  width="100%"
+                  height="100%"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact-section">
+      <div class="section-shell contact-shell">
+
+        <div class="section-body contact-body">
+          <div class="section-frame contact-frame">
+
+            <div class="contact-layout">
+
+              <div class="contact-info">
+                <span class="section-kicker">Contacto</span>
+                <h2 class="section-title">¿Tenés un proyecto en mente?</h2>
+                <p class="section-text">
+                  Trabajamos a partir de tu idea, plano o referencia para desarrollar una solución a medida.
+                  Solicitá tu presupuesto sin compromiso.
+                </p>
+              </div>
+
+              <form class="contact-form">
+
+                <div class="contact-row">
+                  <div class="contact-field">
+                    <label for="contact-name">Nombre completo</label>
+                    <input type="text" id="contact-name" name="nombre" placeholder="Ej. nombre y apellido" required>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="email@ejemplo.com" required>
+                  </div>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-field">
+                    <label for="contact-phone">Teléfono</label>
+                    <input type="tel" id="contact-phone" name="telefono" placeholder="Ej. +54 11 1234 5678" required>
+                  </div>
+
+                  <div class="contact-field">
+                    <label for="contact-project">Tipo de proyecto</label>
+                    <select id="contact-project" name="proyecto" required>
+                      <option value="">Seleccionar</option>
+                      <option>Cocina integral</option>
+                      <option>Mobiliario living</option>
+                      <option>Dormitorio / Placard</option>
+                      <option>Proyecto comercial</option>
+                      <option>Otro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="contact-field">
+                  <label for="contact-message">Comentario</label>
+                  <textarea id="contact-message" name="mensaje" rows="4" placeholder="Describí brevemente lo que buscás..." required></textarea>
+                </div>
+
+                <div class="contact-actions">
+                  <button type="submit" class="contact-btn">Enviar consulta</button>
+                  <button type="reset" class="contact-btn contact-btn--ghost">Limpiar</button>
+                </div>
+
+              </form>
+
+              <div class="contact-links">
+                <a href="https://www.facebook.com/p/Carpinter%C3%ADa-a-Medida-Isasi-Muebles-100063910450932/" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Abrir Facebook de Isasi Muebles"> <!-- facebook -->
+                  <img src="https://www.isasimuebles.com/img/face.png" alt="Facebook">
+                  <span>Facebook</span>
+                </a>
+
+                <a href="https://www.instagram.com/mueblesisasi?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw%3D%3D" class="contact-link" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram de Isasi Muebles"> <!-- instagram -->
+                  <img src="https://www.isasimuebles.com/img/insta.png" alt="Instagram">
+                  <span>Instagram</span>
+                </a>
+
+                <a href="mailto:isasimuebles1968@hotmail.com" class="contact-link" aria-label="Enviar email a Isasi Muebles"> <!-- email -->
+                  <img src="https://www.isasimuebles.com/img/email.png" alt="Email">
+                  <span>Email</span>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-shell">
+
+      <p class="footer-copy">© 2026 Isasi Muebles. Todos los derechos reservados.</p> <!-- legal -->
+
+      <a href="https://www.isasimuebles.com" class="footer-qr" target="_blank" rel="noopener noreferrer" aria-label="Abrir sitio web de Isasi Muebles"> <!-- qr -->
+        <img src="img/qr.png" alt="QR Isasi Muebles" class="footer-qr-image">
+      </a>
+
+      <a href="#home" class="footer-brand" aria-label="Volver al inicio"> <!-- marca footer -->
+        <img src="img/isologo.png" alt="Isasi Muebles" class="footer-logo">
+      </a>
+
+    </div>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <a href="https://wa.me/5491159111777" target="_blank" rel="noopener noreferrer" class="whatsapp-btn" aria-label="Chat con nosotros por WhatsApp">
+    <span class="material-symbols-outlined">chat</span> <!-- icono -->
+    <span class="whatsapp-tooltip">Chat con nosotros</span> <!-- tooltip -->
+  </a>
+
+  <script src="js/nav.js"></script> <!-- js del menú -->
+  <script src="js/projects-slider.js"></script> <!-- slider servicios -->
+  <script src="js/galeria.js"></script> <!-- galería -->
+
+</body>
+</html>

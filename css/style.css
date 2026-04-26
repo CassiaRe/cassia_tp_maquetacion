@@ -1,0 +1,13 @@
+@charset "utf-8"; /* codificación */
+
+/* IMPORTS DEL SISTEMA */
+@import url("./base.css"); /* base global */
+@import url("./header.css"); /* header y nav */
+@import url("./hero.css"); /* hero */
+@import url("./projects.css"); /* servicios */
+@import url("./taller.css"); /* taller */
+@import url("./metodologia.css"); /* metodología */
+@import url("./galeria.css"); /* galería */
+@import url("ubicacion.css"); /* ubicación */
+@import url("contacto.css"); /* contacto */
+@import url("./footer.css"); /* footer y whatsapp */

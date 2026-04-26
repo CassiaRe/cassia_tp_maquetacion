@@ -1,0 +1,364 @@
+@charset "utf-8"; /* codificación del archivo */
+
+/* RESET GENERAL */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* evita que padding y borde rompan medidas */
+}
+
+html {
+  scroll-behavior: smooth; /* suaviza navegación por anclas */
+  scrollbar-width: none; /* oculta scrollbar en Firefox */
+}
+
+html::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en Chrome, Edge y Safari */
+}
+
+html,
+body {
+  min-height: 100%; /* asegura altura mínima completa */
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+figure {
+  margin: 0; /* elimina márgenes nativos */
+}
+
+ul,
+ol {
+  padding: 0; /* elimina padding nativo */
+  list-style: none; /* elimina viñetas */
+}
+
+img,
+picture {
+  display: block; /* elimina espacio fantasma */
+  max-width: 100%; /* evita desbordes */
+}
+
+a {
+  color: inherit; /* hereda color */
+  text-decoration: none; /* elimina subrayado */
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit; /* hereda tipografía */
+}
+
+button {
+  border: 0; /* elimina borde nativo */
+  background: transparent; /* elimina fondo nativo */
+}
+
+/* VARIABLES GLOBALES */
+:root {
+  --header-height: 80px; /* alto fijo del header */
+  --footer-height: 72px; /* alto fijo del footer */
+  --container-width: 1280px; /* ancho máximo del sistema */
+  --section-padding-x: 20px; /* aire lateral global */
+  --section-padding-y: 24px; /* aire vertical global */
+  --section-gap: 24px; /* separación entre cabecera y cuerpo */
+  --frame-air-top: 16px; /* aire superior del frame */
+  --frame-air-bottom: 16px; /* aire inferior del frame */
+  --content-width: 42rem; /* ancho máximo para títulos */
+  --text-width: 36rem; /* ancho máximo para textos */
+  --color-bg: #fbf9f8; /* fondo general */
+  --color-text: #5e5e5f; /* texto principal */
+  --color-text-soft: #5e5e5f; /* texto secundario */
+  --color-accent: #f2a93b; /* color acento */
+  --color-line: rgba(50, 34, 20, 0.12); /* líneas suaves */
+  --font-body: "Manrope", sans-serif; /* tipografía de cuerpo */
+  --font-title: "Noto Serif", serif; /* tipografía de títulos */
+}
+
+/* DOCUMENTO BASE */
+body {
+  background: var(--color-bg); /* aplica fondo global */
+  color: var(--color-text); /* aplica color base */
+  font-family: var(--font-body); /* aplica tipografía base */
+  overflow-x: hidden; /* evita scroll horizontal */
+  scrollbar-width: none; /* oculta scrollbar en Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en Chrome, Edge y Safari */
+}
+
+/* SISTEMA TIPOGRÁFICO GLOBAL */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-title); /* aplica títulos globales */
+  color: var(--color-text); /* aplica color principal */
+  font-weight: 600; /* mantiene peso consistente */
+}
+
+p,
+a,
+span,
+li,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body); /* aplica texto global */
+}
+
+/* MAIN */
+main {
+  min-height: 100svh; /* asegura altura mínima del documento */
+}
+
+/* SECCIÓN BASE */
+.section {
+  height: 100svh; /* cada sección ocupa una pantalla */
+  min-height: 100svh; /* mantiene estabilidad */
+  overflow: hidden; /* evita invasión entre secciones */
+  scroll-margin-top: 0; /* evita desfase por anclas */
+}
+
+/* CONTENEDOR GENERAL */
+.section-shell {
+  width: 100%; /* ocupa ancho disponible */
+  max-width: calc(var(--container-width) + (var(--section-padding-x) * 2)); /* suma ancho útil y padding */
+  height: 100%; /* ocupa alto completo */
+  margin-inline: auto; /* centra el sistema */
+  padding-inline: var(--section-padding-x); /* aplica aire lateral */
+  padding-top: calc(var(--header-height) + var(--section-padding-y)); /* reserva espacio para header */
+  padding-bottom: calc(var(--footer-height) + var(--section-padding-y)); /* reserva espacio para footer */
+  display: flex; /* arma estructura vertical */
+  flex-direction: column; /* apila cabecera y cuerpo */
+  gap: var(--section-gap); /* separa cabecera y cuerpo */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* evita desborde vertical */
+}
+
+/* CABECERA DE SECCIÓN */
+.section-head {
+  width: 100%; /* ocupa ancho disponible */
+  max-width: var(--content-width); /* limita ancho de cabecera */
+  min-width: 0; /* evita desborde */
+  flex-shrink: 0; /* evita que se aplaste */
+  text-align: left; /* mantiene alineación global */
+}
+
+/* CUERPO DE SECCIÓN */
+.section-body {
+  flex: 1; /* ocupa alto restante */
+  width: 100%; /* respeta ancho del shell */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* permite encogerse */
+  overflow: hidden; /* contiene contenido interno */
+  text-align: left; /* mantiene alineación global */
+}
+
+/* FRAME INTERNO */
+.section-frame {
+  position: relative; /* crea referencia interna */
+  width: 100%; /* ocupa ancho del body */
+  height: 100%; /* ocupa alto disponible */
+  padding-top: var(--frame-air-top); /* aplica aire superior */
+  padding-bottom: var(--frame-air-bottom); /* aplica aire inferior */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* evita desborde vertical */
+  isolation: isolate; /* controla capas internas */
+  text-align: left; /* mantiene alineación global */
+  scrollbar-width: none; /* oculta scrollbar en Firefox */
+}
+
+.section-frame::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en Chrome, Edge y Safari */
+}
+
+.section-frame::before {
+  content: ""; /* crea capa visual del frame */
+  position: absolute; /* ocupa el frame */
+  inset: 0; /* cubre todo el frame */
+  z-index: 0; /* queda detrás del contenido */
+  pointer-events: none; /* no bloquea interacción */
+}
+
+.section-frame > * {
+  position: relative; /* eleva contenido */
+  z-index: 1; /* coloca contenido sobre la guía */
+}
+
+/* TEXTOS DE SECCIÓN */
+.section-kicker {
+  display: inline-block; /* controla caja del kicker */
+  margin-bottom: 0.65rem; /* separa del título */
+  font-size: 0.72rem; /* define tamaño pequeño */
+  font-weight: 700; /* refuerza lectura */
+  letter-spacing: 0.22em; /* abre letras */
+  line-height: 1.2; /* estabiliza altura */
+  text-transform: uppercase; /* aplica mayúsculas */
+  color: var(--color-accent); /* aplica acento */
+}
+
+.section-title {
+  max-width: var(--content-width); /* limita ancho del título */
+  font-family: var(--font-title); /* aplica serif global */
+  font-size: clamp(2rem, 3vw, 3.4rem); /* escala título */
+  line-height: 1.02; /* compacta título */
+  color: var(--color-text); /* aplica color principal */
+}
+
+.section-text {
+  margin-top: 0.9rem; /* separa del título */
+  max-width: var(--text-width); /* limita lectura */
+  font-size: 1rem; /* define tamaño base */
+  line-height: 1.6; /* mejora lectura */
+  color: var(--color-text-soft); /* aplica gris secundario */
+}
+
+/* HIJOS CRÍTICOS */
+.section-body > *,
+.section-frame,
+.grid,
+.col,
+.card,
+.slider,
+.media,
+.visual,
+.copy {
+  min-width: 0; /* permite encogerse en ancho */
+  min-height: 0; /* permite encogerse en alto */
+}
+
+/* GUÍAS VISUALES */
+.hero-section .section-frame::before {
+  background: transparent; /* oculta guía hero */
+}
+
+.projects-section .section-frame::before {
+  background: transparent; /* oculta guía proyectos */
+}
+
+.taller-section .section-frame::before {
+  background: transparent; /* oculta guía taller */
+}
+
+.metodologia-section .section-frame::before {
+  background: transparent; /* oculta guía metodología */
+}
+
+.gallery-section .section-frame::before {
+  background: transparent; /* muestra guía galería */
+}
+
+.location-section .section-frame::before {
+  background: transparent; /* muestra guía ubicación */
+}
+
+.contact-section .section-frame::before {
+  background: transparent; /* muestra guía contacto */
+}
+
+/* BOTÓN INLINE GLOBAL */
+.btn-inline {
+  display: inline-flex; /* arma botón en línea */
+  align-items: center; /* centra texto e ícono */
+  align-self: flex-start; /* evita estiramiento en flex */
+  width: auto; /* evita ancho completo */
+  max-width: max-content; /* limita al contenido */
+  gap: 0.6rem; /* separa texto e ícono */
+  padding-bottom: 2px; /* deja aire para línea */
+  border-bottom: 2px solid var(--color-accent); /* aplica línea inferior */
+  font-family: var(--font-body); /* aplica tipografía global */
+  font-size: 0.72rem; /* define tamaño compacto */
+  font-weight: 700; /* refuerza botón */
+  letter-spacing: 0.18em; /* aplica tracking */
+  line-height: 1.2; /* estabiliza altura */
+  text-transform: uppercase; /* aplica mayúsculas */
+  color: var(--color-accent); /* aplica acento */
+  transition: gap 0.25s ease, opacity 0.25s ease; /* suaviza interacción */
+}
+
+.btn-inline .material-symbols-outlined {
+  font-size: 1rem; /* ajusta ícono */
+  line-height: 1; /* alinea ícono */
+  transition: transform 0.25s ease; /* suaviza movimiento */
+}
+
+.btn-inline:hover {
+  gap: 0.9rem; /* aumenta separación */
+  opacity: 0.8; /* baja intensidad */
+}
+
+.btn-inline:hover .material-symbols-outlined {
+  transform: translateX(4px); /* mueve flecha */
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  :root {
+    --section-padding-y: 20px; /* reduce aire vertical */
+    --section-gap: 20px; /* reduce separación */
+    --frame-air-top: 14px; /* reduce aire superior */
+    --frame-air-bottom: 14px; /* reduce aire inferior */
+    --content-width: 38rem; /* limita lectura tablet */
+    --text-width: 34rem; /* limita párrafos tablet */
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); /* ajusta título tablet */
+  }
+
+  .section-text {
+    font-size: 0.96rem; /* ajusta texto tablet */
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  :root {
+    --header-height: 72px; /* ajusta header mobile */
+    --footer-height: 72px; /* mantiene footer mobile */
+    --section-padding-x: 28px; /* aplica margen lateral mobile */
+    --section-padding-y: 18px; /* ajusta aire vertical mobile */
+    --section-gap: 16px; /* ajusta separación mobile */
+    --frame-air-top: 12px; /* ajusta aire superior mobile */
+    --frame-air-bottom: 12px; /* ajusta aire inferior mobile */
+    --content-width: 100%; /* limita contenido a columna */
+    --text-width: 100%; /* limita texto a columna */
+  }
+
+  .section-head,
+  .section-body,
+  .section-frame {
+    text-align: left; /* mantiene alineación izquierda */
+  }
+
+  .section-title {
+    max-width: 100%; /* respeta columna mobile */
+    font-size: clamp(1.6rem, 7vw, 2.2rem); /* ajusta título mobile */
+  }
+
+  .section-text {
+    max-width: 100%; /* respeta columna mobile */
+    font-size: 0.95rem; /* ajusta texto mobile */
+    line-height: 1.55; /* compacta lectura mobile */
+  }
+/* provisorio ocultar por ahora */
+  .taller-section,
+  .metodologia-section {
+    display:block; /* oculta taller y metodología solo en mobile  opcional */
+  }
+}

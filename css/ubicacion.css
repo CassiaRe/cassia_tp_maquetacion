@@ -1,0 +1,99 @@
+@charset "utf-8"; /* codificación */
+
+.ubicacion-frame {
+  overflow: hidden; /* contiene layout */
+}
+
+.ubicacion-layout {
+  height: 100%; /* ocupa alto útil */
+  display: grid; /* arma columnas */
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr); /* info y mapa */
+  gap: 3rem; /* separación */
+  align-items: center; /* centra vertical */
+  min-width: 0; /* evita desborde */
+  min-height: 0; /* evita desborde */
+}
+
+.ubicacion-info {
+  display: flex; /* organiza bloque */
+  flex-direction: column; /* apila contenido */
+  gap: 1.7rem; /* separación interna */
+  min-width: 0; /* evita desborde */
+}
+
+.ubicacion-data {
+  display: flex; /* lista vertical */
+  flex-direction: column; /* apila items */
+  gap: 1.15rem; /* separación */
+}
+
+.ubicacion-item {
+  display: flex; /* icono y texto */
+  align-items: flex-start; /* alinea arriba */
+  gap: 0.9rem; /* separa icono */
+  min-width: 0; /* evita desborde */
+}
+
+.ubicacion-icon {
+  flex-shrink: 0; /* evita deformación */
+  margin-top: 0.1rem; /* ajusta eje */
+  font-size: 1.3rem; /* tamaño */
+  line-height: 1; /* evita salto */
+  color: var(--color-accent); /* naranja */
+}
+
+.ubicacion-item p {
+  margin: 0; /* elimina margen */
+  font-size: 0.9rem; /* tamaño */
+  font-weight: 500; /* peso medio */
+  line-height: 1.55; /* lectura */
+  color: var(--color-text-soft); /* gris global */
+}
+
+.ubicacion-map {
+  width: 100%; /* ocupa columna */
+  height: min(100%, 430px); /* limita alto */
+  min-height: 320px; /* asegura presencia */
+  overflow: hidden; /* recorta iframe */
+  background: #e9e6e3; /* fallback */
+  border: 1px solid var(--color-line); /* borde sistema */
+  box-shadow: 0 18px 40px rgba(50, 34, 20, 0.12); /* sombra */
+}
+
+.ubicacion-map iframe {
+  display: block; /* elimina espacio */
+  width: 100%; /* ocupa ancho */
+  height: 100%; /* ocupa alto */
+  border: 0; /* limpia borde */
+}
+
+@media (max-width: 767px) {
+  .ubicacion-frame {
+    overflow-y: auto; /* permite scroll interno */
+    overflow-x: hidden; /* evita lateral */
+  }
+
+  .ubicacion-layout {
+    height: auto; /* libera alto */
+    grid-template-columns: 1fr; /* una columna */
+    gap: 1.6rem; /* compacta */
+    padding-bottom: 1rem; /* aire final */
+  }
+
+  .ubicacion-info {
+    gap: 1.3rem; /* compacta */
+  }
+
+  .ubicacion-data {
+    gap: 0.9rem; /* compacta */
+  }
+
+  .ubicacion-item p {
+    font-size: 0.88rem; /* ajusta texto */
+  }
+
+  .ubicacion-map {
+    height: 34vh; /* altura mobile */
+    min-height: 260px; /* mínimo seguro */
+  }
+}

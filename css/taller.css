@@ -1,0 +1,166 @@
+@charset "utf-8"; /* codificación */
+
+.taller-frame {
+  overflow: hidden; /* contiene composición */
+}
+
+.taller-layout {
+  height: 100%; /* ocupa alto del frame */
+  display: grid; /* arma layout */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* define imagen y texto */
+  gap: 3rem; /* separa columnas */
+  align-items: center; /* centra verticalmente */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* evita desborde vertical */
+}
+
+.taller-visual {
+  position: relative; /* referencia del badge */
+  width: 100%; /* ocupa columna */
+  height: 100%; /* ocupa alto disponible */
+  min-width: 0; /* evita desborde */
+  min-height: 0; /* evita desborde */
+}
+
+.taller-image {
+  width: 100%; /* ocupa ancho */
+  height: 100%; /* ocupa alto */
+  overflow: hidden; /* recorta imagen */
+}
+
+.taller-image img {
+  width: 100%; /* ocupa ancho */
+  height: 100%; /* ocupa alto */
+  object-fit: cover; /* cubre sin deformar */
+  filter: grayscale(100%); /* aplica blanco y negro */
+  transition: filter 0.35s ease, transform 0.35s ease; /* suaviza hover */
+}
+
+.taller-image:hover img {
+  filter: grayscale(0); /* muestra color */
+  transform: scale(1.03); /* acerca levemente */
+}
+
+.taller-badge {
+  position: absolute; /* superpone badge */
+  right: -2rem; /* desplaza en desktop */
+  bottom: -1rem; /* baja sobre borde */
+  width: 160px; /* define ancho */
+  height: 150px; /* define alto */
+  background: var(--color-text); /* usa gris global */
+  color: #ffffff; /* asegura contraste */
+  display: flex; /* centra contenido */
+  flex-direction: column; /* apila textos */
+  align-items: center; /* centra horizontal */
+  justify-content: center; /* centra vertical */
+  text-align: center; /* centra texto */
+  z-index: 2; /* queda sobre imagen */
+}
+
+.taller-badge-number {
+  font-family: var(--font-title); /* usa título global */
+  font-size: 2.8rem; /* destaca número */
+  font-weight: 700; /* refuerza número */
+  line-height: 1; /* compacta */
+  color: var(--color-accent); /* aplica acento */
+}
+
+.taller-badge-text {
+  margin-top: 0.3rem; /* separa del número */
+  font-family: var(--font-body); /* usa cuerpo global */
+  font-size: 0.65rem; /* define tamaño */
+  font-weight: 700; /* mejora lectura */
+  letter-spacing: 0.18em; /* aplica tracking */
+  line-height: 1.35; /* mejora lectura */
+  text-transform: uppercase; /* aplica mayúsculas */
+}
+
+.taller-content {
+  max-width: 34rem; /* limita lectura */
+  justify-self: center; /* equilibra columna */
+  display: flex; /* apila contenido */
+  flex-direction: column; /* dirección vertical */
+  gap: 1.2rem; /* separa elementos */
+  min-width: 0; /* evita desborde */
+}
+
+.taller-quote {
+  max-width: 32rem; /* limita línea */
+  font-family: var(--font-body); /* usa cuerpo global */
+  font-size: 1.2rem; /* jerarquiza cita */
+  font-style: italic; /* aplica tono editorial */
+  line-height: 1.5; /* mejora lectura */
+  color: var(--color-text); /* usa color global */
+}
+
+.taller-text {
+  max-width: 34rem; /* limita párrafo */
+  font-size: 0.95rem; /* define tamaño */
+  line-height: 1.6; /* mejora lectura */
+  color: var(--color-text-soft); /* usa gris secundario */
+}
+
+.taller-content .btn-inline {
+  margin-top: 0.6rem; /* separa botón */
+}
+
+@media (max-width: 767px) {
+  .taller-frame {
+    overflow-y: auto; /* permite scroll interno si se muestra */
+    overflow-x: hidden; /* evita desborde lateral */
+  }
+
+  .taller-layout {
+    height: auto; /* libera alto interno */
+    grid-template-columns: 1fr; /* pasa a una columna */
+    gap: 1.6rem; /* separa imagen y texto */
+    align-items: start; /* evita montaje */
+    padding-bottom: 1.5rem; /* protege cierre visual */
+  }
+
+  .taller-visual {
+    height: auto; /* libera alto */
+  }
+
+  .taller-image {
+    height: auto; /* evita invasión */
+    aspect-ratio: 4 / 3; /* controla proporción */
+  }
+
+  .taller-badge {
+    right: 1rem; /* mete badge dentro */
+    bottom: -1.4rem; /* mantiene superposición */
+    width: 104px; /* reduce badge */
+    height: 104px; /* reduce badge */
+  }
+
+  .taller-badge-number {
+    font-size: 1.9rem; /* ajusta número */
+  }
+
+  .taller-badge-text {
+    font-size: 0.56rem; /* ajusta texto */
+    letter-spacing: 0.12em; /* compacta tracking */
+  }
+
+  .taller-content {
+    max-width: 100%; /* ocupa columna */
+    justify-self: stretch; /* respeta ancho */
+    gap: 1rem; /* compacta aire */
+    padding-top: 1.4rem; /* deja aire para badge */
+  }
+
+  .taller-quote {
+    max-width: 100%; /* respeta columna */
+    font-size: 1rem; /* ajusta cita */
+  }
+
+  .taller-text {
+    max-width: 100%; /* respeta columna */
+    font-size: 0.9rem; /* ajusta texto */
+  }
+
+  .taller-content .btn-inline {
+    margin-top: 0.8rem; /* ajusta botón */
+  }
+}

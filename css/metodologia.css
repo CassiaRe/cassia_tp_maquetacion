@@ -1,0 +1,127 @@
+@charset "utf-8"; /* codificación */
+
+.metodologia-frame {
+  overflow: hidden; /* contiene grilla */
+}
+
+.metodologia-grid {
+  width: 100%; /* ocupa ancho del frame */
+  height: 100%; /* ocupa alto disponible */
+  display: grid; /* activa grilla */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* define cuatro columnas */
+  gap: 1.5rem; /* separa cards */
+  align-items: center; /* centra fila */
+  min-width: 0; /* evita desborde horizontal */
+  min-height: 0; /* evita desborde vertical */
+}
+
+.metodologia-card {
+  min-height: 320px; /* unifica altura desktop */
+  padding: 2.4rem 1.5rem; /* define aire interno */
+  background: #ffffff; /* aplica fondo card */
+  border: 1px solid rgba(50, 34, 20, 0.08); /* aplica borde suave */
+  display: flex; /* organiza contenido */
+  flex-direction: column; /* apila elementos */
+  align-items: center; /* centra horizontal */
+  justify-content: center; /* centra vertical */
+  text-align: center; /* centra texto */
+  min-width: 0; /* evita desborde */
+  overflow: hidden; /* contiene contenido */
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; /* suaviza hover */
+}
+
+.metodologia-card:hover {
+  transform: translateY(-2px); /* levanta card */
+  border-color: rgba(50, 34, 20, 0.14); /* refuerza borde */
+  box-shadow: 0 12px 28px rgba(50, 34, 20, 0.08); /* agrega sombra */
+}
+
+.metodologia-icon {
+  width: 64px; /* define caja */
+  height: 64px; /* define caja */
+  margin-bottom: 1.5rem; /* separa del título */
+  border-radius: 50%; /* crea círculo */
+  background: var(--color-accent); /* aplica acento */
+  display: flex; /* centra icono */
+  align-items: center; /* centra vertical */
+  justify-content: center; /* centra horizontal */
+  flex-shrink: 0; /* evita deformación */
+}
+
+.metodologia-icon .material-symbols-outlined {
+  font-size: 2rem; /* define icono */
+  line-height: 1; /* evita desajuste */
+  color: #ffffff; /* asegura contraste */
+}
+
+.metodologia-title {
+  margin-bottom: 0.85rem; /* separa del texto */
+  font-family: var(--font-body); /* usa cuerpo global */
+  font-size: 0.95rem; /* define tamaño */
+  font-weight: 700; /* refuerza título */
+  letter-spacing: 0.04em; /* aplica tracking */
+  line-height: 1.2; /* compacta línea */
+  text-transform: uppercase; /* aplica mayúsculas */
+  color: var(--color-text); /* usa color global */
+}
+
+.metodologia-text {
+  max-width: 22ch; /* controla líneas */
+  margin-inline: auto; /* centra bloque */
+  font-size: 0.86rem; /* tamaño compacto */
+  line-height: 1.55; /* lectura estable */
+  color: var(--color-text-soft); /* gris global */
+  text-align: center; /* centra texto */
+}
+
+@media (max-width: 1024px) {
+  .metodologia-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* pasa a dos columnas */
+    gap: 1.25rem; /* ajusta separación */
+  }
+
+  .metodologia-card {
+    min-height: 240px; /* reduce altura */
+    padding: 1.75rem 1.25rem; /* ajusta aire */
+  }
+}
+
+@media (max-width: 767px) {
+  .metodologia-frame {
+    overflow-y: auto; /* permite scroll interno */
+    overflow-x: hidden; /* evita scroll lateral */
+  }
+
+  .metodologia-grid {
+    height: auto; /* libera altura */
+    grid-template-columns: 1fr; /* usa una columna */
+    gap: 1.4rem; /* separa cards */
+    align-items: stretch; /* ocupa ancho */
+    padding-bottom: 1rem; /* deja aire final */
+  }
+
+  .metodologia-card {
+    min-height: auto; /* elimina altura rígida */
+    padding: 1.5rem 1.2rem; /* ajusta aire */
+  }
+
+  .metodologia-icon {
+    width: 58px; /* ajusta icono */
+    height: 58px; /* ajusta icono */
+    margin-bottom: 1.2rem; /* ajusta separación */
+  }
+
+  .metodologia-icon .material-symbols-outlined {
+    font-size: 1.7rem; /* ajusta tamaño */
+  }
+
+  .metodologia-title {
+    font-size: 0.9rem; /* mantiene presencia */
+  }
+
+  .metodologia-text {
+    max-width: 100%; /* respeta columna */
+    font-size: 0.9rem; /* mantiene lectura */
+    line-height: 1.55; /* ajusta lectura */
+  }
+}

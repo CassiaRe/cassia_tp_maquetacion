@@ -1,0 +1,114 @@
+@charset "utf-8"; /* codificación */
+
+/* GALERÍA */
+.galeria-frame {
+  display: flex; /* organiza viewport y controles */
+  flex-direction: column; /* apila galería y botones */
+  height: 100%; /* ocupa el alto útil del sistema */
+  overflow: hidden; /* contiene la sección */
+}
+
+/* VIEWPORT */
+.galeria-viewport {
+  flex: 1; /* ocupa el espacio disponible */
+  min-height: 0; /* permite scroll interno */
+  overflow-y: auto; /* habilita scroll vertical */
+  overflow-x: hidden; /* evita desborde horizontal */
+  scroll-behavior: smooth; /* suaviza desplazamiento */
+  scrollbar-width: none; /* oculta scrollbar en Firefox */
+}
+
+.galeria-viewport::-webkit-scrollbar {
+  display: none; /* oculta scrollbar en Chrome */
+}
+
+/* GRID */
+.galeria-grid {
+  display: grid; /* arma grilla de imágenes */
+  grid-template-columns: 1fr; /* una columna base */
+  gap: 1rem; /* separación entre imágenes */
+  padding-bottom: 1rem; /* evita corte inferior */
+}
+
+/* CARD */
+.galeria-card {
+  position: relative; /* referencia interna */
+  aspect-ratio: 4 / 5; /* mantiene proporción */
+  overflow: hidden; /* recorta imagen */
+  background: #e9e6e3; /* fondo de seguridad */
+  border: 1px solid var(--color-line); /* borde del sistema */
+}
+
+/* IMAGEN */
+.galeria-card img {
+  width: 100%; /* ocupa ancho completo */
+  height: 100%; /* ocupa alto completo */
+  object-fit: cover; /* cubre sin deformar */
+  transition: transform 0.4s ease; /* suaviza hover */
+}
+
+.galeria-card:hover img {
+  transform: scale(1.04); /* leve acercamiento */
+}
+
+/* CONTROLES */
+.galeria-controls {
+  flex-shrink: 0; /* evita que se aplasten */
+  display: flex; /* pone botones en fila */
+  justify-content: center; /* centra botones */
+  gap: 0.75rem; /* separa botones */
+  margin-top: 0.75rem; /* separa del viewport */
+}
+
+.galeria-btn {
+  width: 38px; /* tamaño sistema */
+  height: 38px; /* tamaño sistema */
+  border: 1px solid var(--color-line); /* borde del sistema */
+  background: var(--color-text-soft); /* gris del sistema */
+  color: #ffffff; /* contraste */
+  display: inline-flex; /* centra ícono */
+  align-items: center; /* centra vertical */
+  justify-content: center; /* centra horizontal */
+  font-size: 1.35rem; /* tamaño ícono */
+  line-height: 1; /* evita salto */
+  cursor: pointer; /* indica interacción */
+  transition: background-color 0.25s ease, border-color 0.25s ease; /* suaviza hover */
+}
+
+.galeria-btn:hover {
+  background: var(--color-accent); /* hover naranja */
+  border-color: var(--color-accent); /* borde naranja */
+}
+
+/* TABLET */
+@media (min-width: 768px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* dos columnas */
+    gap: 1.2rem; /* ajusta separación */
+  }
+}
+
+/* DESKTOP */
+@media (min-width: 1024px) {
+  .galeria-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* tres columnas */
+    gap: 1.4rem; /* separación desktop */
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .galeria-frame {
+    overflow: hidden; /* mantiene scroll interno */
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr; /* una columna mobile */
+  }
+
+  .galeria-btn {
+    width: 32px; /* reduce botón */
+    height: 32px; /* reduce botón */
+    font-size: 1.2rem; /* ajusta ícono */
+  }
+}

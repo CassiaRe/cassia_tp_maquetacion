@@ -1,0 +1,107 @@
+@charset "utf-8"; /* codificación del archivo */
+
+.hero-section {
+  background-image: linear-gradient(rgba(255, 249, 247, 0.96), rgba(57, 56, 56, 0.1)), url("../img/metro03.png"); /* aplica overlay correcto sobre imagen */
+  background-size: cover; /* cubre toda la sección */
+  background-position: center; /* centra imagen */
+  background-repeat: no-repeat; /* evita repetición */
+}
+
+.hero-shell {
+  justify-content: center; /* centra contenido dentro del shell */
+}
+
+.hero-body {
+  display: flex; /* permite centrar frame */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+}
+
+.hero-frame {
+  display: flex; /* organiza contenido interno */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+}
+
+.hero-section .section-frame::before {
+  background: transparent; /* oculta guía visual */
+}
+
+.hero-content {
+  position: relative; /* asegura capa propia */
+  z-index: 1; /* queda sobre fondo */
+  width: min(100%, 64rem); /* limita ancho */
+  margin-inline: auto; /* centra bloque */
+  text-align: center; /* centra texto */
+}
+
+.hero-title {
+  margin: 0; /* elimina margen */
+  font-family: var(--font-title); /* usa título global */
+  font-size: clamp(3.2rem, 8vw, 7.4rem); /* escala título */
+  font-weight: 700; /* da presencia */
+  line-height: 0.95; /* compacta líneas */
+  letter-spacing: -0.055em; /* ajusta composición */
+  color: var(--color-text-soft); /* usa gris global */
+  text-shadow: 0 2px 10px rgba(251, 249, 248, 0.55); /* mejora lectura */
+}
+
+.hero-text {
+  max-width: 48rem; /* limita lectura */
+  margin: 2rem auto 0; /* separa del título */
+  font-family: var(--font-body); /* usa cuerpo global */
+  font-size: clamp(1.15rem, 2.2vw, 1.9rem); /* escala texto */
+  font-weight: 600; /* refuerza texto */
+  line-height: 1.45; /* mejora lectura */
+  color: var(--color-text-soft); /* usa gris global */
+  text-shadow: 0 2px 8px rgba(251, 249, 248, 0.75); /* mejora contraste */
+}
+
+.btn-primary {
+  display: inline-flex; /* arma botón */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  margin-top: 3rem; /* separa del texto */
+  padding: 1.15rem 3.5rem; /* define proporción */
+  background: var(--color-text-soft); /* usa gris global */
+  color: #ffffff; /* asegura contraste */
+  border-radius: 2px; /* mantiene borde mínimo */
+  font-family: var(--font-body); /* usa cuerpo global */
+  font-size: 0.72rem; /* define tamaño */
+  font-weight: 800; /* refuerza botón */
+  letter-spacing: 0.2em; /* aplica tracking */
+  line-height: 1; /* evita desajuste */
+  text-transform: uppercase; /* mantiene estilo */
+  transition: background-color 0.35s ease, transform 0.35s ease; /* suaviza interacción */
+}
+
+.btn-primary:hover {
+  background: var(--color-accent); /* cambia a naranja */
+  transform: translateY(-2px); /* levanta sutilmente */
+}
+
+@media (max-width: 767px) {
+  .hero-section {
+    background-position: center; /* mantiene foco */
+  }
+
+  .hero-content {
+    text-align: center; /* conserva composición */
+  }
+
+  .hero-title {
+    font-size: clamp(2.7rem, 14vw, 4.4rem); /* ajusta escala mobile */
+    letter-spacing: -0.045em; /* reduce ajuste */
+  }
+
+  .hero-text {
+    margin-top: 1.4rem; /* compacta aire */
+    font-size: 1rem; /* mejora lectura */
+  }
+
+  .btn-primary {
+    margin-top: 2rem; /* compacta separación */
+    padding: 1rem 2rem; /* adapta botón */
+    font-size: 0.66rem; /* ajusta texto */
+  }
+}

@@ -1,0 +1,233 @@
+@charset "utf-8"; /* codificación del archivo */
+
+/* HEADER */
+.site-header {
+  position: fixed; /* fija el header arriba */
+  top: 0; /* lo pega al borde superior */
+  left: 0; /* lo pega al borde izquierdo */
+  width: 100%; /* ocupa todo el ancho */
+  height: var(--header-height); /* usa altura global */
+  background: var(--color-bg); /* usa fondo global */
+  border-bottom: 1px solid var(--color-line); /* línea inferior */
+  z-index: 1000; /* queda sobre el contenido */
+}
+
+/* CONTENEDOR INTERNO */
+.header-shell {
+  width: min(100% - (var(--section-padding-x) * 2), var(--container-width)); /* respeta ancho global */
+  height: 100%; /* ocupa alto del header */
+  margin: 0 auto; /* centra el contenedor */
+  display: flex; /* organiza marca y navegación */
+  align-items: center; /* centra verticalmente */
+  justify-content: space-between; /* separa marca y controles */
+  gap: 1.25rem; /* separa elementos */
+  position: relative; /* referencia para menú mobile */
+}
+
+/* MARCA */
+.site-brand {
+  display: inline-flex; /* alinea logo */
+  align-items: center; /* centra logo verticalmente */
+  flex-shrink: 0; /* evita que se comprima */
+  position: relative; /* controla apilado */
+  z-index: 1002; /* queda sobre el menú */
+}
+
+.brand-logo {
+  display: block; /* elimina espacio fantasma */
+  width: auto; /* conserva proporción */
+  height: auto; /* conserva proporción */
+  max-width: 100%; /* evita desborde */
+}
+
+.brand-logo-desktop {
+  display: block; /* muestra logo desktop */
+  height: 42px; /* tamaño desktop */
+}
+
+.brand-logo-mobile {
+  display: none; /* oculta isotipo en desktop */
+  height: 30px; /* tamaño base mobile */
+}
+
+/* NAV DESKTOP */
+.site-nav {
+  display: flex; /* muestra nav en desktop */
+  align-items: center; /* centra links */
+  margin-left: auto; /* empuja nav a la derecha */
+}
+
+.nav-list {
+  display: flex; /* pone links en fila */
+  align-items: center; /* centra verticalmente */
+  gap: 2rem; /* separa links */
+}
+
+.nav-link {
+  position: relative; /* referencia para línea hover */
+  display: inline-block; /* controla caja del link */
+  padding: 0.2rem 0; /* aire mínimo */
+  font-family: var(--font-body); /* usa tipografía global */
+  font-size: 0.78rem; /* tamaño desktop */
+  font-weight: 700; /* peso fuerte */
+  letter-spacing: 0.12em; /* tracking */
+  text-transform: uppercase; /* mayúsculas */
+  color: var(--color-text); /* color global */
+  transition: color 0.3s ease; /* suaviza color */
+}
+
+.nav-link::after {
+  content: ""; /* crea línea hover */
+  position: absolute; /* posiciona línea */
+  left: 0; /* inicia a la izquierda */
+  bottom: -4px; /* ubica debajo del texto */
+  width: 0; /* inicia oculta */
+  height: 2px; /* grosor */
+  background: var(--color-accent); /* color acento */
+  transition: width 0.3s ease; /* anima línea */
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  width: 100%; /* muestra línea */
+}
+
+.nav-link:focus-visible {
+  outline: none; /* elimina foco nativo */
+}
+
+/* BOTÓN HAMBURGUESA */
+.nav-toggle {
+  display: none; /* oculto en desktop */
+  position: relative; /* referencia de líneas */
+  width: 24px; /* ancho del botón */
+  height: 24px; /* alto del botón */
+  padding: 0; /* elimina aire */
+  cursor: pointer; /* cursor interactivo */
+  flex-shrink: 0; /* evita compresión */
+  z-index: 1003; /* queda sobre menú */
+}
+
+.nav-toggle span {
+  position: absolute; /* posiciona líneas */
+  left: 50%; /* centra horizontalmente */
+  top: 50%; /* centra verticalmente */
+  width: 15px; /* largo de línea */
+  height: 1.5px; /* grosor sutil */
+  background: rgba(50, 34, 20, 0.7); /* color suave */
+  border-radius: 2px; /* suaviza puntas */
+  transform-origin: center; /* rota desde centro */
+  transition: transform 0.25s ease, opacity 0.25s ease; /* anima cambio */
+}
+
+.nav-toggle span:nth-child(1) {
+  transform: translate(-50%, -5px); /* línea superior */
+}
+
+.nav-toggle span:nth-child(2) {
+  transform: translate(-50%, 0); /* línea central */
+}
+
+.nav-toggle span:nth-child(3) {
+  transform: translate(-50%, 5px); /* línea inferior */
+}
+
+.nav-toggle.is-active span:nth-child(1) {
+  transform: translate(-50%, 0) rotate(45deg); /* arma primera diagonal */
+}
+
+.nav-toggle.is-active span:nth-child(2) {
+  opacity: 0; /* oculta línea central */
+}
+
+.nav-toggle.is-active span:nth-child(3) {
+  transform: translate(-50%, 0) rotate(-45deg); /* arma segunda diagonal */
+}
+
+/* TABLET Y MOBILE */
+@media (max-width: 1024px) {
+  .brand-logo-desktop {
+    display: none; /* oculta logo completo */
+  }
+
+  .brand-logo-mobile {
+    display: block; /* muestra isotipo */
+    height: 48px; /* tamaño isotipo */
+  }
+
+  .nav-toggle {
+    display: flex; /* muestra botón */
+    align-items: center; /* centra líneas */
+    justify-content: center; /* centra líneas */
+  }
+
+  .site-nav {
+    position: absolute; /* posiciona menú bajo header */
+    top: calc(100% + 1px); /* lo baja debajo del header */
+    left: 50%; /* centra respecto al sistema */
+    transform: translateX(-50%) translateY(-6px); /* centra y prepara animación */
+    width: min(100% - (var(--section-padding-x) * 2), var(--container-width)); /* respeta ancho global */
+    padding: 0; /* elimina aire extra */
+    background: rgba(251, 249, 248, 0.96); /* fondo translúcido */
+    -webkit-backdrop-filter: blur(6px); /* compatibilidad Safari */
+    backdrop-filter: blur(6px); /* blur estándar */
+    border-bottom: 1px solid var(--color-line); /* línea inferior */
+    opacity: 0; /* inicia oculto */
+    visibility: hidden; /* oculta visualmente */
+    pointer-events: none; /* bloquea clic cerrado */
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; /* anima apertura */
+  }
+
+  .site-nav.is-open {
+    opacity: 1; /* muestra menú */
+    visibility: visible; /* habilita visibilidad */
+    pointer-events: auto; /* permite interacción */
+    transform: translateX(-50%) translateY(0); /* posición abierta */
+  }
+
+  .nav-list {
+    flex-direction: column; /* apila links */
+    align-items: flex-start; /* alinea a izquierda */
+    gap: 0; /* elimina separación extra */
+  }
+
+  .nav-list li {
+    width: 100%; /* ocupa todo el ancho */
+    border-top: 1px solid var(--color-line); /* separa items */
+  }
+
+  .nav-list li:first-child {
+    border-top: 0; /* elimina borde del primero */
+  }
+
+  .nav-link {
+    display: block; /* ocupa fila completa */
+    width: 100%; /* ocupa ancho completo */
+    padding: 0.75rem var(--section-padding-x); /* usa margen global */
+    text-align: left; /* alinea al sistema */
+    font-size: 0.69rem; /* tamaño mobile */
+    letter-spacing: 0.09em; /* tracking mobile */
+    line-height: 1.1; /* compacta altura */
+  }
+
+  .nav-link::after {
+    display: none; /* elimina línea hover en mobile */
+  }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .header-shell {
+    gap: 0.75rem; /* reduce separación */
+  }
+
+  .nav-toggle {
+    width: 24px; /* mantiene tamaño */
+    height: 24px; /* mantiene tamaño */
+  }
+
+  .nav-toggle span {
+    width: 15px; /* mantiene línea */
+    height: 1.5px; /* mantiene grosor */
+  }
+}

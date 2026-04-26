@@ -1,0 +1,240 @@
+@charset "utf-8"; /* codificación */
+
+/* CONTACTO */
+.contact-frame {
+  overflow: hidden; /* contiene layout */
+}
+
+/* LAYOUT */
+.contact-layout {
+  height: 100%; /* ocupa alto útil */
+  display: grid; /* arma columnas */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr); /* info y formulario */
+  grid-template-areas:
+    "info form"
+    "links form"; /* redes debajo del texto */
+  grid-template-rows: auto auto; /* filas según contenido */
+  column-gap: 3rem; /* separación */
+  row-gap: 1.3rem; /* separación vertical */
+  align-content: center; /* centra conjunto */
+  align-items: center; /* centra vertical */
+  min-width: 0; /* evita desborde */
+  min-height: 0; /* evita desborde */
+}
+
+/* TEXTO */
+.contact-info {
+  grid-area: info; /* ubica texto */
+  align-self: end; /* alinea con redes */
+  max-width: 34rem; /* ancho lectura */
+  min-width: 0; /* evita desborde */
+}
+
+/* FORMULARIO */
+.contact-form {
+  grid-area: form; /* ubica formulario */
+  width: 100%; /* ocupa columna */
+  max-width: 560px; /* controla ancho */
+  justify-self: end; /* alinea derecha */
+  align-self: center; /* centra vertical */
+  display: flex; /* organiza campos */
+  flex-direction: column; /* apila campos */
+  gap: 0.9rem; /* separación */
+  padding: 1.5rem; /* aire interno */
+  background: #ffffff; /* fondo */
+  border: 1px solid var(--color-line); /* borde sistema */
+  box-shadow: 0 18px 40px rgba(50, 34, 20, 0.12); /* sombra sistema */
+  min-width: 0; /* evita desborde */
+}
+
+/* FILA */
+.contact-row {
+  display: grid; /* organiza campos */
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* dos columnas */
+  gap: 0.85rem; /* separación */
+}
+
+/* CAMPO */
+.contact-field {
+  display: flex; /* organiza label y campo */
+  flex-direction: column; /* apila */
+  gap: 0.38rem; /* separación */
+  min-width: 0; /* evita desborde */
+}
+
+/* LABEL */
+.contact-field label {
+  font-size: 0.68rem; /* tamaño */
+  font-weight: 800; /* peso */
+  letter-spacing: 0.12em; /* tracking */
+  text-transform: uppercase; /* sistema */
+  color: var(--color-text); /* color */
+}
+
+/* INPUTS */
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%; /* ocupa ancho */
+  min-height: 40px; /* altura controlada */
+  padding: 0.65rem 0.8rem; /* aire interno */
+  border: 1px solid var(--color-line); /* borde */
+  background: var(--color-bg); /* fondo */
+  color: var(--color-text); /* texto */
+  font-size: 0.86rem; /* tamaño */
+  line-height: 1.35; /* altura texto */
+  outline: none; /* limpia foco */
+}
+
+/* TEXTAREA */
+.contact-field textarea {
+  min-height: 96px; /* altura controlada */
+  resize: vertical; /* permite ajuste */
+}
+
+/* FOCUS */
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: var(--color-accent); /* foco */
+}
+
+/* ACCIONES */
+.contact-actions {
+  display: flex; /* organiza botones */
+  gap: 0.7rem; /* separación */
+  flex-wrap: wrap; /* evita desborde */
+  margin-top: 0.1rem; /* ajuste */
+}
+
+/* BOTÓN */
+.contact-btn {
+  min-height: 40px; /* altura */
+  padding: 0 1.3rem; /* aire */
+  border: 1px solid var(--color-text-soft); /* borde */
+  background: var(--color-text-soft); /* fondo */
+  color: #ffffff; /* texto */
+  font-size: 0.68rem; /* tamaño */
+  font-weight: 800; /* peso */
+  letter-spacing: 0.16em; /* tracking */
+  text-transform: uppercase; /* sistema */
+  cursor: pointer; /* interacción */
+  transition: background-color 0.25s ease, border-color 0.25s ease; /* transición */
+}
+
+.contact-btn:hover {
+  background: var(--color-accent); /* hover */
+  border-color: var(--color-accent); /* borde hover */
+}
+
+/* BOTÓN SECUNDARIO */
+.contact-btn--ghost {
+  background: transparent; /* fondo */
+  color: var(--color-text-soft); /* texto */
+}
+
+.contact-btn--ghost:hover {
+  color: #ffffff; /* texto hover */
+}
+
+/* REDES */
+.contact-links {
+  grid-area: links; /* ubica redes */
+  align-self: start; /* debajo del texto */
+  justify-self: start; /* alinea izquierda */
+  display: flex; /* organiza links */
+  flex-wrap: wrap; /* permite título */
+  gap: 0.7rem; /* separación */
+  max-width: 34rem; /* acompaña texto */
+  min-width: 0; /* evita desborde */
+}
+
+.contact-links::before {
+  content: "O contáctenos vía"; /* título */
+  flex: 0 0 100%; /* línea completa */
+  text-align: left; /* alinea */
+  font-size: 0.68rem; /* tamaño */
+  font-weight: 700; /* peso */
+  letter-spacing: 0.22em; /* tracking */
+  text-transform: uppercase; /* sistema */
+  color: var(--color-text-soft); /* color */
+}
+
+/* LINK RED */
+.contact-link {
+  width: 48px; /* caja */
+  height: 48px; /* caja */
+  border: 1px solid var(--color-line); /* borde */
+  background: #ffffff; /* fondo */
+  display: inline-flex; /* centra */
+  align-items: center; /* centro vertical */
+  justify-content: center; /* centro horizontal */
+  transition: border-color 0.25s ease; /* hover */
+}
+
+/* TEXTO RED */
+.contact-link span {
+  display: none; /* oculta texto */
+}
+
+/* ÍCONO RED */
+.contact-link img {
+  display: block; /* limpia espacio */
+  width: 24px; /* tamaño */
+  height: 24px; /* tamaño */
+  object-fit: contain; /* proporción */
+}
+
+/* HOVER RED */
+.contact-link:hover {
+  border-color: var(--color-accent); /* hover */
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+  .contact-frame {
+    overflow-y: auto; /* permite scroll interno */
+    overflow-x: hidden; /* evita lateral */
+  }
+
+  .contact-layout {
+    height: auto; /* libera alto */
+    display: flex; /* apila bloques */
+    flex-direction: column; /* una columna */
+    gap: 1.4rem; /* separación */
+    padding-bottom: 1rem; /* aire final */
+  }
+
+  .contact-info {
+    width: 100%; /* ocupa ancho */
+    max-width: 100%; /* libera límite */
+  }
+
+  .contact-form {
+    width: 100%; /* ocupa ancho */
+    max-width: 100%; /* libera límite */
+    padding: 1.2rem; /* compacta */
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr; /* una columna */
+  }
+
+  .contact-links {
+    width: 100%; /* ocupa ancho */
+    max-width: 100%; /* libera límite */
+    justify-content: center; /* centra redes */
+  }
+
+  .contact-links::before {
+    text-align: center; /* centra título */
+  }
+
+  .contact-actions {
+    flex-direction: column; /* apila botones */
+  }
+
+  .contact-btn {
+    width: 100%; /* botón completo */
+  }
+}

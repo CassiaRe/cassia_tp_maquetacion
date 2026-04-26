@@ -1,0 +1,159 @@
+@charset "utf-8"; /* codificación del archivo */
+
+/* FOOTER FIJO */
+.site-footer {
+  position: fixed; /* fija el footer al borde inferior */
+  left: 0; /* lo ancla al borde izquierdo */
+  bottom: 0; /* lo ancla al borde inferior */
+  width: 100%; /* ocupa todo el ancho de pantalla */
+  height: var(--footer-height); /* respeta la altura global del sistema */
+  background: var(--color-bg); /* mantiene el fondo general del sitio */
+  border-top: 1px solid var(--color-line); /* separa visualmente footer y sección */
+  z-index: 999; /* lo deja por encima del contenido normal */
+}
+
+/* CONTENEDOR INTERNO DEL FOOTER */
+.footer-shell {
+  width: min(100% - (var(--section-padding-x) * 2), var(--container-width)); /* conserva el ancho útil global */
+  height: 100%; /* ocupa todo el alto del footer */
+  margin: 0 auto; /* centra el contenido */
+  display: grid; /* organiza marca / qr / copy */
+  grid-template-columns: 1fr auto 1fr; /* reparte izquierda / centro / derecha */
+  align-items: center; /* centra verticalmente todos los elementos */
+  column-gap: 1rem; /* separa columnas sin romper el sistema */
+}
+
+/* MARCA DEL FOOTER */
+.footer-brand {
+  display: inline-flex; /* mantiene la marca estable */
+  align-items: center; /* centra el logo en vertical */
+  justify-self: end; /* la fija al lado derecho */
+  flex-shrink: 0; /* evita compresión del bloque */
+}
+
+.footer-logo {
+  display: block; /* elimina espacio fantasma de imagen */
+  width: auto; /* conserva la proporción original */
+  height: 34px; /* fija un alto coherente con el footer */
+  max-width: 100%; /* evita desbordes */
+}
+
+/* QR DEL FOOTER */
+.footer-qr {
+  display: inline-flex; /* mantiene la caja estable */
+  align-items: center; /* centra verticalmente */
+  justify-content: center; /* centra la imagen dentro de la caja */
+  justify-self: center; /* ubica el qr en la columna central */
+  align-self: center; /* asegura centro vertical real */
+}
+
+.footer-qr-image {
+  display: block; /* elimina espacio fantasma */
+  width: 60px; /* tamaño controlado del qr */
+  height: 60px; /* mantiene caja cuadrada */
+  object-fit: contain; /* conserva proporción sin recorte */
+}
+
+/* TEXTO LEGAL */
+.footer-copy {
+  justify-self: left; /* lo lleva al extremo izquierdo */
+  font-family: var(--font-body); /* respeta tipografía del sistema */
+  font-size: 0.78rem; /* tamaño secundario */
+  font-weight: 500; /* peso medio legible */
+  line-height: 1.4; /* mejora lectura en una línea o dos */
+  color: var(--color-text-soft); /* usa color secundario */
+  text-align: left; /* alinea el copy a la izquierda */
+}
+
+/* BOTÓN WHATSAPP */
+.whatsapp-btn {
+  position: fixed; /* fija el botón en pantalla */
+  right: max(16px, calc((100vw - var(--container-width)) / 2)); /* alinea con el sistema en desktop */
+  bottom: calc(var(--footer-height) + 18px); /* lo sube por encima del footer */
+  width: 52px; /* define ancho del botón */
+  height: 52px; /* define alto del botón */
+  border: 1px solid rgba(37, 211, 102, 0.42); /* usa borde verde coherente con WhatsApp */
+  border-radius: 999px; /* lo vuelve circular */
+  background: #25d366; /* aplica verde WhatsApp como color principal */
+  color: #ffffff; /* asegura contraste del icono */
+  display: inline-flex; /* activa centrado interno */
+  align-items: center; /* centra el icono verticalmente */
+  justify-content: center; /* centra el icono horizontalmente */
+  z-index: 1001; /* lo mantiene sobre footer y contenido */
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease; /* suaviza interacción */
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px); /* levanta apenas el botón al hover */
+  background: #1fbe5d; /* oscurece levemente el verde al interactuar */
+  border-color: rgba(31, 190, 93, 0.58); /* acompaña el cambio del fondo */
+}
+
+.whatsapp-btn .material-symbols-outlined {
+  font-size: 24px; /* tamaño del icono */
+  line-height: 1; /* evita desalineaciones verticales */
+}
+
+/* TOOLTIP DEL WHATSAPP */
+.whatsapp-tooltip {
+  position: absolute; /* lo posiciona relativo al botón */
+  right: calc(100% + 12px); /* lo ubica a la izquierda del botón */
+  top: 50%; /* lo centra en el eje vertical */
+  transform: translateY(-50%) translateX(6px); /* lo deja listo para animar entrada */
+  white-space: nowrap; /* evita salto de línea */
+  padding: 0.55rem 0.8rem; /* aire interno del texto */
+  border: 1px solid rgba(37, 211, 102, 0.26); /* integra el tooltip con el color del botón */
+  border-radius: 999px; /* forma tipo cápsula */
+  background: #ffffff; /* da fondo limpio y legible */
+  color: #1f7a43; /* usa verde oscuro para lectura clara */
+  font-family: var(--font-body); /* respeta tipografía del sistema */
+  font-size: 0.72rem; /* tamaño compacto */
+  font-weight: 600; /* buen peso de lectura */
+  letter-spacing: 0.02em; /* leve ajuste óptico */
+  opacity: 0; /* inicia oculto */
+  visibility: hidden; /* evita interacción cuando está oculto */
+  pointer-events: none; /* no interfiere con el mouse */
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; /* anima entrada y salida */
+}
+
+.whatsapp-btn:hover .whatsapp-tooltip {
+  opacity: 1; /* hace visible el tooltip */
+  visibility: visible; /* habilita visibilidad */
+  transform: translateY(-50%) translateX(0); /* lo lleva a posición final */
+}
+
+/* AJUSTES MOBILE */
+@media (max-width: 767px) {
+  .footer-shell {
+    grid-template-columns: auto 1fr auto; /* compacta la distribución sin romper el sistema */
+    column-gap: 0.75rem; /* reduce separación lateral */
+  }
+
+  .footer-logo {
+    height: 28px; /* baja el logo para mobile */
+  }
+
+  .footer-qr-image {
+    width: 36px; /* reduce tamaño del qr */
+    height: 36px; /* reduce tamaño del qr */
+  }
+
+  .footer-copy {
+    font-size: 0.68rem; /* compacta el texto legal */
+  }
+
+  .whatsapp-btn {
+    right: var(--section-padding-x); /* alinea con el padding lateral del sistema */
+    bottom: calc(var(--footer-height) + 14px); /* mantiene separación sobre el footer */
+    width: 46px; /* reduce tamaño del botón en mobile */
+    height: 46px; /* reduce tamaño del botón en mobile */
+  }
+
+  .whatsapp-btn .material-symbols-outlined {
+    font-size: 21px; /* baja el icono para mantener proporción */
+  }
+
+  .whatsapp-tooltip {
+    display: none; /* oculta tooltip en mobile para evitar invasión visual */
+  }
+}
