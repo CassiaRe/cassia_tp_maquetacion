@@ -1,7 +1,7 @@
 @charset "utf-8"; /* codificación del archivo */
 
 .hero-section {
-  background-image: linear-gradient(rgba(255, 249, 247, 0.96), rgba(57, 56, 56, 0.1)), url("../img/metro03.png"); /* aplica overlay correcto sobre imagen */
+  background-image: linear-gradient(rgba(255, 249, 247, 0.96), rgba(57, 56, 56, 0.1)), url("../img/hero.jpg"); /* aplica overlay correcto sobre imagen */
   background-size: cover; /* cubre toda la sección */
   background-position: center; /* centra imagen */
   background-repeat: no-repeat; /* evita repetición */

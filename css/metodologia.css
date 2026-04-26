@@ -1,27 +1,30 @@
 @charset "utf-8"; /* codificación */
 
+/* METODOLOGÍA */
 .metodologia-frame {
-  overflow: hidden; /* contiene grilla */
+  overflow: hidden; /* contiene la grilla */
 }
 
+/* GRID */
 .metodologia-grid {
-  width: 100%; /* ocupa ancho del frame */
-  height: 100%; /* ocupa alto disponible */
-  display: grid; /* activa grilla */
-  grid-template-columns: repeat(4, minmax(0, 1fr)); /* define cuatro columnas */
+  width: 100%; /* ocupa ancho */
+  height: 100%; /* ocupa alto */
+  display: grid; /* arma grilla */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* cuatro columnas */
   gap: 1.5rem; /* separa cards */
   align-items: center; /* centra fila */
-  min-width: 0; /* evita desborde horizontal */
-  min-height: 0; /* evita desborde vertical */
+  min-width: 0; /* evita desborde */
+  min-height: 0; /* evita desborde */
 }
 
+/* CARD */
 .metodologia-card {
-  min-height: 320px; /* unifica altura desktop */
-  padding: 2.4rem 1.5rem; /* define aire interno */
-  background: #ffffff; /* aplica fondo card */
-  border: 1px solid rgba(50, 34, 20, 0.08); /* aplica borde suave */
+  min-height: 320px; /* unifica altura */
+  padding: 2.4rem 1.5rem; /* aire interno */
+  background: #ffffff; /* fondo blanco */
+  border: 1px solid rgba(50, 34, 20, 0.08); /* borde suave */
   display: flex; /* organiza contenido */
-  flex-direction: column; /* apila elementos */
+  flex-direction: column; /* apila contenido */
   align-items: center; /* centra horizontal */
   justify-content: center; /* centra vertical */
   text-align: center; /* centra texto */
@@ -31,52 +34,60 @@
 }
 
 .metodologia-card:hover {
-  transform: translateY(-2px); /* levanta card */
+  transform: translateY(-2px); /* levanta levemente */
   border-color: rgba(50, 34, 20, 0.14); /* refuerza borde */
-  box-shadow: 0 12px 28px rgba(50, 34, 20, 0.08); /* agrega sombra */
+  box-shadow: 0 12px 28px rgba(50, 34, 20, 0.08); /* profundidad leve */
 }
 
+/* ÍCONO */
 .metodologia-icon {
-  width: 64px; /* define caja */
-  height: 64px; /* define caja */
-  margin-bottom: 1.5rem; /* separa del título */
-  border-radius: 50%; /* crea círculo */
-  background: var(--color-accent); /* aplica acento */
+  width: 64px; /* caja circular */
+  height: 64px; /* caja circular */
+  margin: 0 auto 1.5rem; /* centra y separa */
+  border-radius: 50%; /* círculo */
+  background: var(--color-accent); /* círculo naranja */
   display: flex; /* centra icono */
   align-items: center; /* centra vertical */
   justify-content: center; /* centra horizontal */
   flex-shrink: 0; /* evita deformación */
+  transition: background-color 0.25s ease; /* suaviza hover */
 }
 
 .metodologia-icon .material-symbols-outlined {
-  font-size: 2rem; /* define icono */
+  font-size: 2rem; /* tamaño icono */
   line-height: 1; /* evita desajuste */
-  color: #ffffff; /* asegura contraste */
+  color: #ffffff; /* icono blanco */
+  transition: color 0.25s ease; /* suaviza hover */
 }
 
+.metodologia-card:hover .metodologia-icon {
+  background: var(--color-text-soft); /* cambia círculo al hover */
+}
+
+/* TEXTO */
 .metodologia-title {
-  margin-bottom: 0.85rem; /* separa del texto */
-  font-family: var(--font-body); /* usa cuerpo global */
-  font-size: 0.95rem; /* define tamaño */
-  font-weight: 700; /* refuerza título */
-  letter-spacing: 0.04em; /* aplica tracking */
+  margin: 0 0 0.85rem; /* separa del texto */
+  font-family: var(--font-body); /* mantiene sistema */
+  font-size: 0.95rem; /* tamaño compacto */
+  font-weight: 700; /* peso fuerte */
+  letter-spacing: 0.04em; /* tracking leve */
   line-height: 1.2; /* compacta línea */
-  text-transform: uppercase; /* aplica mayúsculas */
-  color: var(--color-text); /* usa color global */
+  text-transform: uppercase; /* mayúsculas */
+  color: var(--color-text); /* color principal */
 }
 
 .metodologia-text {
-  max-width: 22ch; /* controla líneas */
-  margin-inline: auto; /* centra bloque */
-  font-size: 0.86rem; /* tamaño compacto */
-  line-height: 1.55; /* lectura estable */
-  color: var(--color-text-soft); /* gris global */
-  text-align: center; /* centra texto */
+  max-width: 14.5rem; /* controla línea */
+  margin: 0 auto; /* centra texto */
+  font-size: 0.9rem; /* tamaño lectura */
+  line-height: 1.6; /* lectura cómoda */
+  color: var(--color-text-soft); /* gris secundario */
 }
 
+/* TABLET */
 @media (max-width: 1024px) {
   .metodologia-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* pasa a dos columnas */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* dos columnas */
     gap: 1.25rem; /* ajusta separación */
   }
 
@@ -86,42 +97,41 @@
   }
 }
 
+/* MOBILE */
 @media (max-width: 767px) {
+  .metodologia-section {
+    height: auto; /* permite crecer */
+    min-height: 100svh; /* mantiene mínimo */
+    overflow: visible; /* evita corte */
+  }
+
+  .metodologia-section .section-shell,
+  .metodologia-body,
   .metodologia-frame {
-    overflow-y: auto; /* permite scroll interno */
-    overflow-x: hidden; /* evita scroll lateral */
+    height: auto; /* libera alto */
+    overflow: visible; /* evita corte interno */
   }
 
   .metodologia-grid {
-    height: auto; /* libera altura */
-    grid-template-columns: 1fr; /* usa una columna */
-    gap: 1.4rem; /* separa cards */
+    height: auto; /* libera alto */
+    grid-template-columns: 1fr; /* una columna */
+    gap: 1rem; /* separa cards */
     align-items: stretch; /* ocupa ancho */
-    padding-bottom: 1rem; /* deja aire final */
+    padding-bottom: 2rem; /* protege footer */
   }
 
   .metodologia-card {
     min-height: auto; /* elimina altura rígida */
-    padding: 1.5rem 1.2rem; /* ajusta aire */
+    padding: 1.5rem 1.2rem; /* compacta card */
   }
 
   .metodologia-icon {
-    width: 58px; /* ajusta icono */
-    height: 58px; /* ajusta icono */
+    width: 58px; /* reduce icono */
+    height: 58px; /* reduce icono */
     margin-bottom: 1.2rem; /* ajusta separación */
   }
 
   .metodologia-icon .material-symbols-outlined {
-    font-size: 1.7rem; /* ajusta tamaño */
-  }
-
-  .metodologia-title {
-    font-size: 0.9rem; /* mantiene presencia */
-  }
-
-  .metodologia-text {
-    max-width: 100%; /* respeta columna */
-    font-size: 0.9rem; /* mantiene lectura */
-    line-height: 1.55; /* ajusta lectura */
+    font-size: 1.7rem; /* reduce icono */
   }
 }
