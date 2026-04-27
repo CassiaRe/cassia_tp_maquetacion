@@ -78,6 +78,7 @@
 .taller-content {
   max-width: 34rem; /* limita lectura */
   justify-self: center; /* equilibra columna */
+  transform: translateX(1cm); /* corre el bloque 1cm a la derecha */
   display: flex; /* apila contenido */
   flex-direction: column; /* dirección vertical */
   gap: 1.2rem; /* separa elementos */
@@ -146,6 +147,7 @@
   .taller-content {
     max-width: 100%; /* ocupa columna */
     justify-self: stretch; /* respeta ancho */
+    transform: none; /* anula desplazamiento en responsive */
     gap: 1rem; /* compacta aire */
     padding-top: 1.4rem; /* deja aire para badge */
   }
